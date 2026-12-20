@@ -25,7 +25,10 @@ export default function DashboardPage() {
     const today = startOfDay(new Date());
     return buildEvents(apps).filter((e) => e.type !== "follow_up" && e.date >= today).slice(0, 8);
   }, [apps]);
-  const recent = apps.slice(0, 6);
+  // Fix #7: memoised so it doesn't recompute on every render. This list is
+  // intentionally unfiltered — it shows the 6 most recently updated applications
+  // across the whole account, independent of any per-page filter state.
+  const recent = useMemo(() => apps.slice(0, 6), [apps]);
 
   return (
     <>

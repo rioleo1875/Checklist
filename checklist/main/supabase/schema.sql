@@ -1,5 +1,4 @@
 -- checklist: Supabase schema
--- Run in the Supabase SQL editor (or via `supabase db push`).
 
 -- ---------- Enums ----------
 create type application_status as enum
