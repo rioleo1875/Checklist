@@ -86,7 +86,10 @@ export default function ApplicationDrawer({
     if (errs.length) return setError(errs.join(". ") + ".");
     setSaving(true);
     setError(null);
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return setError("Not authenticated.");
     const payload = {
+      ...(id ? {} : { user_id: user.id }),
       company_name: f.company_name.trim(),
       job_title: f.job_title.trim(),
       role_type: f.role_type,
