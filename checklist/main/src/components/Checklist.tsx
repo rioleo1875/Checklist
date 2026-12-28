@@ -102,11 +102,11 @@ export default function Checklist({ applicationId, onChanged }: { applicationId:
       ) : (
         <ul className="mt-3 space-y-1.5">
           {items.map((it) => (
-            <li key={it.id} className="flex items-center gap-2 rounded-lg border border-line px-2 py-1.5">
+            <li key={it.id} className="flex items-center gap-2 rounded-lg border border-line px-2 py-1.5 dark:border-[#3a2f50]">
               <button
                 aria-label={it.is_completed ? "Mark as pending" : "Mark as done"}
                 onClick={() => toggle(it)}
-                className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded border", it.is_completed ? "border-brand bg-brand text-white" : "border-line bg-white")}
+                className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded border", it.is_completed ? "border-brand bg-brand text-white" : "border-line bg-white dark:bg-[#2e2445] dark:border-[#3a2f50]")}
               >
                 {it.is_completed && <Check size={14} />}
               </button>
@@ -142,7 +142,7 @@ export default function Checklist({ applicationId, onChanged }: { applicationId:
       {missing.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {missing.map((p) => (
-            <button key={p} className="rounded-full border border-line px-2.5 py-1 text-xs text-ink/70 hover:bg-brand-soft" onClick={() => add(p)}>
+            <button key={p} className="rounded-full border border-line px-2.5 py-1 text-xs text-ink/70 hover:bg-brand-soft dark:border-[#3a2f50]" onClick={() => add(p)}>
               + {p}
             </button>
           ))}

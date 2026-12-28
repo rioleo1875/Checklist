@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import ThemeToggle from "@/components/ThemeToggle";
 
 function LoginForm() {
   const router = useRouter();
@@ -151,7 +152,10 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center p-4">
+    <main className="flex min-h-screen items-center justify-center p-4 bg-paper dark:bg-[#1a1525]">
+      <div className="absolute top-3 right-3">
+        <ThemeToggle />
+      </div>
       <Suspense fallback={<div className="card w-full max-w-sm p-6 text-sm text-ink/60">Loading…</div>}>
         <LoginForm />
       </Suspense>

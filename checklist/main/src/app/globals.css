@@ -3,15 +3,33 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --color-ink: 42 35 54;         /* #2A2336 */
+    --color-paper: 247 244 252;    /* #F7F4FC */
+    --color-line: 228 221 240;     /* #E4DDF0 */
+    --color-brand-soft: 239 233 248; /* #EFE9F8 */
+  }
+  .dark {
+    --color-ink: 232 224 240;      /* #e8e0f0 — near-white lavender */
+    --color-paper: 26 21 37;       /* #1a1525 */
+    --color-line: 58 47 80;        /* #3a2f50 */
+    --color-brand-soft: 46 36 69;  /* #2e2445 */
+  }
+
   body { @apply bg-paper font-sans text-ink antialiased; }
   h1, h2, h3 { @apply font-display; }
 }
+
 @layer components {
-  .input { @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }
-  /* Fix #13: .btn-primary and .btn-ghost inline their shared base styles so the
-     unused standalone .btn class can be removed from the CSS output. */
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20
+    dark:bg-[#231c35] dark:placeholder-[#7a6a90];
+  }
   .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:opacity-50 bg-brand text-white hover:bg-brand/90; }
-  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:opacity-50 border border-line bg-white text-ink hover:bg-brand-soft; }
-  .card { @apply rounded-xl border border-line bg-white; }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:opacity-50 border border-line bg-white text-ink hover:bg-brand-soft
+    dark:bg-[#231c35] dark:hover:bg-brand-soft;
+  }
+  .card { @apply rounded-xl border border-line bg-white dark:bg-[#231c35]; }
   .label { @apply mb-1 block text-xs font-medium text-ink/70; }
 }

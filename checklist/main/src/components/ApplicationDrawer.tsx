@@ -126,7 +126,7 @@ export default function ApplicationDrawer({
   return (
     <div className="fixed inset-0 z-40 flex justify-end">
       <button aria-label="Close" className="absolute inset-0 bg-ink/30" onClick={handleClose} />
-      <div role="dialog" aria-modal="true" aria-label="Application details" className="relative h-full w-full max-w-lg overflow-y-auto bg-white p-5 shadow-xl">
+      <div role="dialog" aria-modal="true" aria-label="Application details" className="relative h-full w-full max-w-lg overflow-y-auto bg-white dark:bg-[#1e1730] p-5 shadow-xl">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-2xl font-semibold">{id ? "Application" : "New application"}</h2>
           <button aria-label="Close" onClick={handleClose} className="rounded-lg p-1 hover:bg-brand-soft"><X size={20} /></button>

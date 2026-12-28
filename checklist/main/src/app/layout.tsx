@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Khand, Hind } from "next/font/google";
 import "./globals.css";
 
-const display = Fraunces({ subsets: ["latin"], variable: "--font-display" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
+const display = Khand({ subsets: ["latin"], weight: ["700"], variable: "--font-display" });
+const body = Hind({ subsets: ["latin"], weight: ["400"], variable: "--font-body" });
 
 export const metadata: Metadata = { title: "checklist", description: "Track every application in one place." };
 
