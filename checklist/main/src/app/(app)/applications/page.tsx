@@ -1,4 +1,5 @@
 "use client";
+export const dynamic = "force-dynamic";
 import { useMemo, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { useApplications } from "@/lib/use-applications";

@@ -1,4 +1,5 @@
 "use client";
+export const dynamic = "force-dynamic";
 import { useMemo, useState } from "react";
 import { DndContext, DragOverlay, PointerSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent, type DragStartEvent } from "@dnd-kit/core";
 import { GripVertical, Plus } from "lucide-react";

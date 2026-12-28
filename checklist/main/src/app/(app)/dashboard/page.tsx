@@ -1,4 +1,5 @@
 "use client";
+export const dynamic = "force-dynamic";
 import { useMemo, useState } from "react";
 import { formatDistanceToNow, format, startOfDay } from "date-fns";
 import { Plus } from "lucide-react";
