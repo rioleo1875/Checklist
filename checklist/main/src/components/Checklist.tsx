@@ -16,9 +16,6 @@ export default function Checklist({ applicationId, onChanged }: { applicationId:
   const [title, setTitle] = useState("");
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
-
-  // Fix #9: track whether the rename input was committed (Enter / button) vs
-  // abandoned (Escape or accidental focus loss) so blur doesn't save partial input.
   const renameCommitted = useRef(false);
 
   const load = useCallback(async () => {
@@ -48,8 +45,6 @@ export default function Checklist({ applicationId, onChanged }: { applicationId:
     return run(supabase.from("checklist_items").insert({ application_id: applicationId, title: v, position: items.length }));
   };
 
-  // Fix #3: snapshot the previous items before the optimistic update so we can
-  // revert on error.
   const toggle = (it: ChecklistItem) => {
     const prev = items;
     setItems((l) => l.map((x) => (x.id === it.id ? { ...x, is_completed: !x.is_completed } : x)));
@@ -66,12 +61,8 @@ export default function Checklist({ applicationId, onChanged }: { applicationId:
     if (v) return run(supabase.from("checklist_items").update({ title: v }).eq("id", id));
   };
 
-  // Fix #9: only save on blur if the user committed via Enter/button, not on
-  // accidental focus loss or Escape.
   const handleRenameBlur = (id: string) => {
-    if (!renameCommitted.current) {
-      setEditing(null);
-    }
+    if (!renameCommitted.current) setEditing(null);
     renameCommitted.current = false;
   };
 

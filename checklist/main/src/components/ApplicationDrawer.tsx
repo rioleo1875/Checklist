@@ -11,6 +11,7 @@ interface Form {
   status: Status; applied_date: string; deadline_date: string; interview_date: string; follow_up_date: string;
   salary_details: string; notes: string;
 }
+
 const EMPTY: Form = {
   company_name: "", job_title: "", role_type: "Full-Time", location: "", application_url: "", status: "Saved",
   applied_date: "", deadline_date: "", interview_date: "", follow_up_date: "", salary_details: "", notes: "",
@@ -24,9 +25,6 @@ function formFromApp(app: AppRow): Form {
     location: app.location ?? "",
     application_url: app.application_url ?? "",
     status: app.status,
-    // Fix #1: all date fields use the same normalisation path so the form
-    // always holds plain yyyy-MM-dd (or datetime-local) strings, never raw
-    // timestamptz values that would be re-saved verbatim.
     applied_date: app.applied_date ?? "",
     deadline_date: app.deadline_date ?? "",
     interview_date: toLocalInput(app.interview_date),
@@ -46,11 +44,9 @@ export default function ApplicationDrawer({
   onChanged: () => void;
 }) {
   const supabase = useMemo(() => createClient(), []);
-
-  // Fix #2: derive id and form from the app prop via useEffect so that if the
-  // prop changes (without an unmount) the form updates to the new record.
   const [id, setId] = useState<string | null>(app?.id ?? null);
   const [f, setF] = useState<Form>(app ? formFromApp(app) : EMPTY);
+
   useEffect(() => {
     setId(app?.id ?? null);
     setF(app ? formFromApp(app) : EMPTY);
@@ -61,8 +57,6 @@ export default function ApplicationDrawer({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
-
-  // Fix #8: track whether the user has made unsaved changes
   const isDirty = useRef(false);
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => {
@@ -96,8 +90,6 @@ export default function ApplicationDrawer({
       status: f.status,
       location: f.location.trim() || null,
       application_url: f.application_url.trim() || null,
-      // Fix #1: date fields are stored as plain dates; only interview_date is a
-      // timestamptz so it needs ISO conversion. The others are sent as-is.
       applied_date: f.applied_date || null,
       deadline_date: f.deadline_date || null,
       follow_up_date: f.follow_up_date || null,

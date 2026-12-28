@@ -94,9 +94,6 @@ create trigger checklist_items_enforce_owner
   for each row execute function public.enforce_checklist_owner();
 
 -- ---------- Calendar events (view) ----------
--- Deadlines, interviews and follow-ups are stored as date columns on
--- applications and unioned here for the calendar. security_invoker makes the
--- view respect the caller's RLS policies.
 create or replace view public.calendar_events
 with (security_invoker = true) as
   select id as application_id, user_id, 'deadline'::event_type as type,

@@ -1,17 +1,16 @@
 # checklist
 
-Job and internship application tracker: dashboard, applications, Kanban board, calendar, per-application checklists.
-Next.js (App Router) + TypeScript + Tailwind + Supabase (Auth + Postgres with RLS).
+A clean, minimal job and internship application tracker. Keep every application organised in one place, from first save to final offer.
 
-## Setup
-1. `npm install`
-2. Create a Supabase project. In the SQL editor, run `supabase/schema.sql`.
-3. Copy `.env.local.example` to `.env.local` and fill in the project URL and anon key (Project Settings > API).
-4. In Supabase Auth > URL Configuration, add `http://localhost:3000/auth/callback` and your Vercel URL + `/auth/callback` as redirect URLs. (Optional: turn off "Confirm email" for faster local testing.)
-5. `npm run dev`, then open http://localhost:3000.
+Built with Next.js 15, TypeScript, Tailwind CSS, and Supabase.
 
-## Deploy to Vercel
-1. Push this folder to a GitHub repository.
-2. In Vercel, import the repository (framework: Next.js is auto-detected).
-3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` as environment variables.
-4. Deploy, then set the Supabase Site URL to your Vercel domain.
+## Features
+
+- **Applications** — track company, role, location, salary, links, dates, and notes for every application
+- **Kanban board** — visualise your pipeline across stages: Saved, Applied, Assessment, Interview, Offer, Rejected
+- **Calendar** — see upcoming deadlines and interviews at a glance
+- **Dashboard** — pipeline stats, upcoming events, and recent activity
+- **Checklists** — per-application requirement checklists with presets like Resume, Cover Letter, and Portfolio
+- **Auth** — email and password sign up and login
+- **Dark mode** — toggle between light and dark, with system preference detection
+- **Responsive** — desktop sidebar and mobile bottom nav

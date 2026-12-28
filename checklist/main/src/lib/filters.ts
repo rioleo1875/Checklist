@@ -23,12 +23,9 @@ export function applyFilters(apps: AppRow[], f: Filters): AppRow[] {
     )
     .sort((a, b) => {
       const ka = key(a), kb = key(b);
-      // Fix #6: nulls always sort to the end regardless of direction.
       if (!ka && !kb) return 0;
       if (!ka) return 1;
       if (!kb) return -1;
-      // Fix #5: deadline sorts ascending (soonest first); all other sorts
-      // descend (most-recent first). Direction is now consistent and explicit.
       return f.sort === "deadline" ? ka.localeCompare(kb) : kb.localeCompare(ka);
     });
 }

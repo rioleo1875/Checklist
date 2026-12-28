@@ -14,8 +14,6 @@ export function useApplications() {
       .from("applications")
       .select("*, checklist_items(id, is_completed)")
       .order("updated_at", { ascending: false });
-    // Fix #4: on error, preserve the existing apps list so the UI does not
-    // show a stale empty state. Only clear apps when we have fresh data.
     if (error) {
       setError(error.message);
     } else {
